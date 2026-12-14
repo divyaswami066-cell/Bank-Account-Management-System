@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Account Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Bank Account Management</h1>
+
+        <h2>Create / Update Account</h2>
+
+        <form id="accountForm">
+
+            <input type="hidden" id="accountId">
+
+            <input type="text" id="accountHolderName"
+                placeholder="Account Holder Name" required>
+
+            <input type="text" id="accountNumber"
+                placeholder="Account Number" required>
+
+            <select id="accountType" required>
+                <option value="">Select Account Type</option>
+                <option value="Savings">Savings</option>
+                <option value="Current">Current</option>
+            </select>
+
+            <input type="number" id="balance"
+                placeholder="Balance" min="0" step="0.01" required>
+
+            <input type="text" id="branchName"
+                placeholder="Branch Name" required>
+
+            <input type="date" id="openingDate" required>
+
+            <button type="submit">Save Account</button>
+
+            <button type="button" onclick="clearForm()">
+                Clear
+            </button>
+
+        </form>
+
+        <h2>All Bank Accounts</h2>
+
+        <button onclick="getAccounts()">GET ALL ACCOUNTS</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Holder Name</th>
+                    <th>Account Number</th>
+                    <th>Type</th>
+                    <th>Balance</th>
+                    <th>Branch</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="accountTable"></tbody>
+        </table>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
